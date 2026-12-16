@@ -5,7 +5,8 @@
   "main": "sw.js",
   "scripts": {
     "test": "eslint .",
-    "serve": "http-server"
+    "serve": "http-server",
+    "build": "echo \"No build step required for static assets\""
   },
   "keywords": [],
   "author": "",
