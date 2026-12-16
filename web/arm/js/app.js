@@ -16,10 +16,11 @@ function log(msg) {
 let port, writer;
 let keepReading = false;
 let serialReader = null;
-let writableStreamClosed = null;
-let readableStreamClosed = null;
+// ...
+// ...
 
 let state = {
+// ...
     theta1: 90, theta2: 90, theta3: 90,
     x: 0, y: 0, z: 0,
     recording: false,
@@ -237,7 +238,7 @@ async function handleConnect() {
         await port.open({ baudRate: 115200 });
         log("Port Opened.");
         const enc = new TextEncoderStream();
-        writableStreamClosed = enc.readable.pipeTo(port.writable);
+        enc.readable.pipeTo(port.writable);
         writer = enc.writable.getWriter();
         readLoop();
         
@@ -251,7 +252,7 @@ async function handleConnect() {
 async function readLoop() {
     keepReading = true;
     const dec = new TextDecoderStream();
-    readableStreamClosed = port.readable.pipeTo(dec.writable);
+    port.readable.pipeTo(dec.writable);
     serialReader = dec.readable.getReader();
     try {
         while(keepReading) {

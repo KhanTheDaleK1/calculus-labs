@@ -68,17 +68,17 @@ class LabController {
 
     setupWriter() {
         const encoder = new TextEncoderStream();
-        const writableStreamClosed = encoder.readable.pipeTo(this.port.writable);
+        encoder.readable.pipeTo(this.port.writable);
         this.writer = encoder.writable.getWriter();
     }
 
     async readLoop() {
         const decoder = new TextDecoderStream();
-        const readableStreamClosed = this.port.readable.pipeTo(decoder.writable);
+        this.port.readable.pipeTo(decoder.writable);
         const reader = decoder.readable.getReader();
 
         try {
-            while (true) {
+            while (true) { // eslint-disable-line no-constant-condition
                 const { value, done } = await reader.read();
                 if (done) break;
                 if (value) this.handleData(value);

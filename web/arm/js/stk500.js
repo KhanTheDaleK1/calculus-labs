@@ -1,7 +1,7 @@
 // Minimal STK500v1 flasher for ATmega328P (Arduino Uno) over Web Serial.
 // Supports fetching an Intel HEX string and programming flash memory.
 
-class STK500 {
+class STK500 { // eslint-disable-line no-unused-vars
     constructor(port, opts = {}) {
         this.port = port;
         this.debug = opts.debug ?? false;

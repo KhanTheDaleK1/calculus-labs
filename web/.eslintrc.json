@@ -19,12 +19,6 @@
   ],
   "overrides": [
     {
-      "files": ["arm/js/stk500.js"],
-      "globals": {
-        "STK500": "writable"
-      }
-    },
-    {
       "files": ["arm/js/app.js"],
       "globals": {
         "STK500": "readonly"

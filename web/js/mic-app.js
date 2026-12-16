@@ -154,7 +154,7 @@ async function startEngine() {
         };
         const stream = await navigator.mediaDevices.getUserMedia(constraints);
         
-        if (micSource) try { micSource.disconnect(); } catch(e){}
+        if (micSource) try { micSource.disconnect(); } catch(e){ console.error(e); }
         micSource = audioCtx.createMediaStreamSource(stream);
 
         // * Splitter for Stereo Processing
