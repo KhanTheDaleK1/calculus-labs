@@ -51,8 +51,21 @@ You can flash the firmware directly from the web interface or manually:
 *   **Manual:** Open `arduino/CalculusArmFirmware/CalculusArmFirmware.ino` (Arm) or `arduino/BlackCarFirmware/BlackCarFirmware.ino` (Car) and upload via Arduino IDE.
 *   **Web:** Use the "Flash Firmware" button in the respective web app (requires Chrome/Edge).
 
-### 3. Launch Interface
-1.  Open `web/index.html` locally in Chrome/Edge (or visit the GitHub Pages URL).
+### 3. Local Development
+
+**Web Interface:**
+1. Navigate to `web/` and run `npm install` (installs `http-server` and `plotly.js`).
+2. Run `npm run serve` to start the development server at `http://localhost:8080`.
+3. Or run `python -m http.server 8000` from the `web/` directory.
+
+> **Requires:** Chrome or Edge for Web Serial API support.
+
+**Python Utilities:**
+1. Install dependencies: `pip3 install -r requirements.txt` (installs `pyserial` for `test_motor.py`).
+2. Run hardware tests: `python3 test_motor.py`
+
+### 4. Launch Interface
+1.  Open the local server URL or visit the GitHub Pages URL.
 2.  Select the desired lab (Arm, Black Car, Microphone).
 3.  Click **🔌 Connect** and select your Arduino Port.
 
