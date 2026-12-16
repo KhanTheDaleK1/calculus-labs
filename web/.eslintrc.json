@@ -1,0 +1,41 @@
+{
+  "env": {
+    "browser": true,
+    "es2021": true
+  },
+  "extends": "eslint:recommended",
+  "parserOptions": {
+    "ecmaVersion": 2021,
+    "sourceType": "script"
+  },
+  "globals": {
+    "Plotly": "readonly",
+    "SpeechRecognition": "readonly",
+    "webkitSpeechRecognition": "readonly"
+  },
+  "ignorePatterns": [
+    "node_modules/",
+    "dist/"
+  ],
+  "overrides": [
+    {
+      "files": ["arm/js/stk500.js"],
+      "globals": {
+        "STK500": "writable"
+      }
+    },
+    {
+      "files": ["arm/js/app.js"],
+      "globals": {
+        "STK500": "readonly"
+      }
+    }
+  ],
+  "rules": {
+    "no-unused-vars": "warn",
+    "no-console": "off",
+    "no-empty": "warn",
+    "no-constant-condition": "warn",
+    "no-redeclare": "warn"
+  }
+}

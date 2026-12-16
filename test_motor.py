@@ -1,10 +1,14 @@
 import serial
 import time
+import argparse
+
+parser = argparse.ArgumentParser(description='Test motor serial communication.')
+parser.add_argument('--port', type=str, default='/dev/ttyACM0', help='Serial port path')
+args = parser.parse_args()
 
 try:
     # * Connect
-    # // TODO: Make serial port configurable via CLI argument.
-    ser = serial.Serial('/dev/ttyACM0', 9600, timeout=1)
+    ser = serial.Serial(args.port, 9600, timeout=1)
     
     # ! HACK: Wait for Arduino auto-reset/reboot after serial connection.
     time.sleep(2) # Wait for reboot
