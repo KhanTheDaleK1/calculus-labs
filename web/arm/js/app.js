@@ -12,13 +12,6 @@ function log(msg) {
     box.scrollTop = box.scrollHeight;
 }
 
-function toggleLog() {
-    const panel = document.getElementById('sys-log-panel');
-    const icon = document.getElementById('log-icon');
-    panel.classList.toggle('collapsed');
-    icon.textContent = panel.classList.contains("collapsed") ? "🐨" : "▼";
-}
-
 // * --- STATE ---
 let port, writer;
 let keepReading = false;
@@ -262,10 +255,12 @@ async function readLoop() {
     serialReader = dec.readable.getReader();
     try {
         while(keepReading) {
-            const { value, done } = await serialReader.read();
+            const { done } = await serialReader.read();
             if(done) break;
         }
-    } catch(e){} finally { serialReader.releaseLock(); }
+    } catch(e) {
+        // Ignored read loop error
+    } finally { serialReader.releaseLock(); }
 }
 
 async function handleFlash() {
@@ -273,23 +268,25 @@ async function handleFlash() {
     log("Starting Flash...");
     const btn = document.getElementById('btn-flash');
     btn.disabled = true;
-    try {
-        keepReading = false;
-        if(serialReader) await serialReader.cancel().catch(e=>{});
-        if(writer) { await writer.close().catch(e=>{}); writer.releaseLock(); }
-        await new Promise(r=>setTimeout(r,200));
-        await port.close().catch(e=>{});
-        
-        await port.open({ baudRate: 115200 });
-        const res = await fetch('firmware/latest.hex?v='+Date.now());
-        if(!res.ok) throw new Error("No Hex");
-        const hex = await res.text();
-        
-        let rev = "Unknown";
         try {
-            const r = await fetch('firmware/version.json?v='+Date.now());
-            if(r.ok) rev = (await r.json()).revision;
-        } catch(e){}
+            keepReading = false;
+            if(serialReader) await serialReader.cancel().catch(() => {});
+            if(writer) { await writer.close().catch(() => {}); writer.releaseLock(); }
+            await new Promise(r=>setTimeout(r,200));
+            await port.close().catch(() => {});
+            
+            await port.open({ baudRate: 115200 });
+            const res = await fetch('firmware/latest.hex?v='+Date.now());
+            if(!res.ok) throw new Error("No Hex");
+            const hex = await res.text();
+            
+            let rev = "Unknown";
+            try {
+                const r = await fetch('firmware/version.json?v='+Date.now());
+                if(r.ok) rev = (await r.json()).revision;
+            } catch(_e) {
+                // Ignore version fetch error
+            }
         
         const flasher = new STK500(port, { debug: false });
         await flasher.reset();
