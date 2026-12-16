@@ -16,8 +16,8 @@ function log(msg) {
 let port, writer;
 let keepReading = false;
 let serialReader = null;
-let readableStreamClosed = null;
 let writableStreamClosed = null;
+let readableStreamClosed = null;
 
 let state = {
     theta1: 90, theta2: 90, theta3: 90,
