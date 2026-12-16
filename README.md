@@ -30,7 +30,7 @@ This project turns a 3-Axis Robotic Arm (MeArm) and a Smart Robot Car into a tan
 ## 🌐 Live Hosting (GitHub Pages)
 The repo includes a GitHub Pages workflow (`.github/workflows/deploy-pages.yml`) that publishes the static site from `web/` on every push to `main`.
 
-**Custom domain:** `web/CNAME` sets the domain to `kim.beechem.site`.
+**Custom domain:** The site is hosted on GitHub Pages at `https://khanthedalek1.github.io/calculus-labs/`.
 
 ## 🚀 Getting Started
 

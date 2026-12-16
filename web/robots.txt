@@ -3,4 +3,4 @@ Disallow: /admin/
 Disallow: /private/
 Allow: /public/
 
-Sitemap: https://kim.beechem.site/sitemap.xml
+Sitemap: https://khanthedalek1.github.io/calculus-labs/sitemap.xml
