@@ -12,7 +12,7 @@ const CONFIG = {
     squelch: 0.05        
 };
 
-const AUTO_FRAME = true;
+// const AUTO_FRAME = true;
 const FRAME_HEADER_TYPE = "BPSK";
 const FRAME_HEADER_BAUD = 20;
 const FRAME_PREAMBLE_TEXT = "UUUUUU";
@@ -79,7 +79,6 @@ function debugLog(message) {
 }
 
 // ! RX/TX STATE
-let modemEngine;
 let modemBufferSource = null;
 let receiver;
 
@@ -408,9 +407,8 @@ class CostasLoopReceiver {
     
 
             // Loop until we don't have enough bits to proceed
-
-            while (true) {
-
+            // eslint-disable-next-line no-constant-condition
+    while (true) {
                 if (this.state === 'IDLE') {
 
                     if (this.bitBuffer.length === 0) break;
@@ -860,7 +858,7 @@ async function startCalibration() {
     defaultCalApplied = false;
     calibrationActive = true;
     debugLog("Calibration started.");
-    const prevTxGain = masterGain ? masterGain.gain.value : 1.0;
+    // const prevTxGain = masterGain ? masterGain.gain.value : 1.0;
     txGain = 1.0;
     if (masterGain) masterGain.gain.value = txGain;
     
@@ -924,7 +922,9 @@ async function startCalibration() {
     const finishCalibration = (statusText, statusClass) => {
         calibrationActive = false;
         if (source) {
-            try { source.stop(); } catch (e) {}
+            try { source.stop(); } catch (e) {
+                // Ignore
+            }
         }
         if (tempStream) {
             tempStream.getTracks().forEach(t => t.stop());
@@ -1130,7 +1130,9 @@ async function transmitModemData() {
     if (bitstreamEl) bitstreamEl.innerText = bits.join('');
     drawBinaryStream(bits);
 
-    if (modemBufferSource) try { modemBufferSource.stop(); } catch(e){}
+    if (modemBufferSource) try { modemBufferSource.stop(); } catch(e){
+        console.error(e);
+    }
     modemBufferSource = audioCtx.createBufferSource();
     modemBufferSource.buffer = buffer;
     if (masterGain) masterGain.gain.value = txGain;

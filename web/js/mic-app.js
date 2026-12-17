@@ -171,14 +171,21 @@ async function startEngine() {
         if (masterGain) {
             try { 
                 masterGain.connect(analyser); 
-            } catch(e){}
+            } catch(e) {
+                console.error(e);
+            }
         }
-
         const recLen = audioCtx.sampleRate * REC_SEC;
         recBuffer = new Float32Array(recLen);
         recHead = 0;
         
-        if (recNode) try { recNode.disconnect(); } catch(e){}
+        if (recNode) {
+            try { 
+                recNode.disconnect(); 
+            } catch(e) {
+                // Ignore
+            }
+        }
         recNode = audioCtx.createScriptProcessor(4096, 1, 1);
         recNode.onaudioprocess = (e) => {
             const input = e.inputBuffer.getChannelData(0);
@@ -580,7 +587,11 @@ async function toggleTone() {
         
         // Disconnect Loopback
         if (masterGain && analyser) {
-            try { masterGain.disconnect(analyser); } catch(e){}
+            try { 
+                masterGain.disconnect(analyser); 
+            } catch(e) {
+                // Ignore
+            }
         }
         // Removed splitter check
         
@@ -604,7 +615,13 @@ async function toggleTone() {
         }
         
         // Loopback (Send Tone to Visualizer)
-        if (analyser) try { masterGain.connect(analyser); } catch(e){}
+        if (analyser) {
+            try { 
+                masterGain.connect(analyser); 
+            } catch(e) {
+                // Ignore
+            }
+        }
         // Removed splitter check
         
         // Osc 1
