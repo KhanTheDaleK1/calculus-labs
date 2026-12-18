@@ -146,6 +146,11 @@ function calculateRegression(times, values) {
     return { m, b };
 }
 
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { calculateRegression };
+}
+
+
 // * --- PLOTTING ---
 function initPlot() {
     log("Initializing Plot...");
